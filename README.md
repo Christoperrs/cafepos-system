@@ -1,18 +1,18 @@
 # CaféPOS Backend & Database (`cafepos-system`)
 
-Backend API dan skema database PostgreSQL untuk sistem **CaféPOS** berbasis **Netlify Functions** (`.mts`), **Netlify Database** (`@netlify/database`), dan **Drizzle ORM**.
+Backend API and PostgreSQL database schema for **CaféPOS**, built with **Netlify Functions** (`.mts`), **Netlify Database** (`@netlify/database`), and **Drizzle ORM**.
 
-## Teknologi Utama
+## Tech Stack
 - **Runtime**: Netlify Functions (TypeScript ESM `.mts`)
 - **Database**: Netlify Database (Managed PostgreSQL) + `drizzle-orm/netlify-db`
-- **Validasi & Keamanan**: `zod`, `jose` (JWT HS256), `bcryptjs` (password & PIN hashing), DB-backed `sessions`, dan `audit_logs`
-- **Pengujian**: Vitest + `@netlify/database-dev` (in-memory PostgreSQL untuk integration tests)
+- **Validation & Security**: `zod`, `jose` (JWT HS256), `bcryptjs` (password & PIN hashing), DB-backed `sessions`, and `audit_logs`
+- **Testing**: Vitest + `@netlify/database-dev` (in-memory PostgreSQL for integration tests)
 
-## Struktur Direktori
+## Project Structure
 ```text
 cafepos-system/
 ├── db/
-│   ├── schema.ts                          # 21 tabel PostgreSQL + enums + indexes
+│   ├── schema.ts                          # 21 PostgreSQL tables + enums + indexes
 │   └── index.ts                           # Singleton Drizzle client
 ├── netlify/
 │   ├── database/migrations/
@@ -22,32 +22,32 @@ cafepos-system/
 ├── server/
 │   ├── auth.ts, env.ts, http.ts, money.ts
 │   └── services/order-engine.ts           # Transactional POS engine
-├── docs/ERD_AND_PROCESS_FLOWS.md          # Analisis, ERD lengkap, & flow tambahan
-├── tests/api.integration.test.ts          # Integration tests end-to-end
+├── docs/ERD_AND_PROCESS_FLOWS.md          # Analysis, complete ERD, & extended flows
+├── tests/api.integration.test.ts          # End-to-end integration tests
 ├── drizzle.config.ts
 └── netlify.toml
 ```
 
-## Menjalankan Secara Lokal
+## Running Locally
 ```bash
 npm install
-npm test                # Menjalankan seluruh integration tests terhadap PostgreSQL lokal
-npm run typecheck       # Verifikasi TypeScript
-netlify dev             # Menjalankan server lokal Netlify + local DB
-netlify database migrations apply   # Menerapkan migrasi ke DB lokal
+npm test                            # Run all integration tests against local PostgreSQL
+npm run typecheck                   # TypeScript verification
+netlify dev                         # Start local Netlify server + local DB
+netlify database migrations apply   # Apply migrations to local DB
 ```
 
-## Akun Demo Hasil Seed (`20261229033900_seed_cafepos_data`)
-Password semua akun demo: `password123`
+## Seeded Demo Accounts (`20261229033900_seed_cafepos_data`)
+Password for all demo accounts: `password123`
 - **Admin**: `admin@cafesystem.com` (PIN: `1111`)
 - **Cashier**: `cashier@cafesystem.com` (PIN: `2222`)
 - **Waiter**: `waiter@cafesystem.com` (PIN: `3333`)
 - **Kitchen / Barista**: `kitchen@cafesystem.com` (PIN: `4444`)
 
-## Deployment ke Netlify
-1. Hubungkan repositori ini ke project Netlify `cafepos-system` (atau deploy via `netlify deploy`).
-2. Set environment variable rahasia di Netlify UI / CLI (`Functions` scope):
+## Deploying to Netlify
+1. Connect this repository to the `cafepos-system` Netlify project (or deploy via `netlify deploy`).
+2. Set the secret environment variable in Netlify UI / CLI (`Functions` scope):
    ```bash
    netlify env:set JWT_SECRET "<random-64-char-secret>" --secret
    ```
-3. Kehadiran `@netlify/database` di `package.json` akan memicu provisioning Netlify Database dan mengeksekusi migrasi di `netlify/database/migrations/` secara otomatis saat deploy.
+3. Having `@netlify/database` in `package.json` automatically triggers Netlify Database provisioning and runs migrations in `netlify/database/migrations/` on deploy.
